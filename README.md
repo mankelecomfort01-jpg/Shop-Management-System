@@ -1,6 +1,6 @@
 # Shop-Management-System
 Shop Management System - that handles the stoke, sales and revenues
-# Technologies used:
+## Technologies used:
 - Python
 - Flask
 - SQLite
@@ -10,7 +10,7 @@ Shop Management System - that handles the stoke, sales and revenues
 - SQL
 - Git
 - GitHub
-# Initial project setup
+## Initial project setup
 
 - Create database
 
