@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Shop Management System</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>
+            body {
+                margin: 0;
+                min-height: 100vh;
+                padding-left: 220px;
+                padding-bottom: 100px;
+                box-sizing: border-box;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                background-color: #f4f7fb;
+                color: #222;
+            }
+            body.sidebar-collapsed {
+                padding-left: 84px;
+            }
+            .side-bar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 220px;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                background-color: #f7f9fc;
+                padding: 0 24px 24px;
+                box-sizing: border-box;
+                box-shadow: 2px 0 8px rgba(0, 0, 0, 0.08);
+                transition: width 0.3s ease, padding 0.3s ease;
+            }
+            .side-bar.collapsed {
+                width: 84px;
+                padding: 0 12px 16px;
+            }
+            header {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 12px 16px;
+                background-color: #0b5ed7;
+                color: white;
+                min-height: 56px;
+                box-sizing: border-box;
+            }
+            .sidebar-toggle {
+                border: none;
+                background-color: transparent;
+                color: white;
+                width: 38px;
+                height: 38px;
+                border-radius: 50%;
+                cursor: pointer;
+                font-size: 18px;
+            }
+            .side-bar.collapsed .sidebar-toggle {
+                margin-bottom: 12px;
+            }
+            .shop-brand {
+                display:flex;
+                align-items:center;
+                gap: 10px;
+                margin: 0;
+                padding: 0 16px;
+                background: linear-gradient(135deg, #0b5ed7, #0d6efd);
+                color: white;
+                min-height: 56px;
+                height: 56px;
+                width: 180px;
+                margin-left: 0%;
+                border-radius: 0;
+                box-sizing: border-box;
+            
+            }
+            .shop-brand-logo {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                background-color: white;
+                color: #0b5ed7;
+                font-weight: 800;
+                font-size: 16px;
+            }
+            .shop-brand-text {
+                font-weight: 700;
+                font-size: 18px;
+                white-space: nowrap;
+            }
+            .side-bar.collapsed .shop-brand-text,
+            .side-bar.collapsed .shop-brand .shop-brand-logo {
+                display: none;
+            }
+            .side-bar.collapsed .shop-brand {
+                justify-content: center;
+                padding: 10px 8px;
+                min-height: 44px;
+            }
+            .nav-label {
+                display: inline;
+            }
+            .button-label {
+                display: inline;
+            }
+            #dashboard-div {
+                display: inline-block;
+                background-color: #0b5ed7;
+                color: white;
+                padding: 8px 14px;
+                border-radius: 10px;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                text-align: center;
+                white-space: nowrap;
+        
+            }
+            #dashboard-div p {
+                margin: 0;
+                padding: 0;
+                display: inline;
+            }
+
+            ul {
+                list-style-type: none;
+                padding: 0;
+                margin-top: 24px;
+            }
+
+            ul li {
+                margin-bottom: 30px;
+            }
+            .side-bar ul li a {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                text-decoration: none;
+                color: #111;
+                font-weight: 600;
+                font-size: 15px;
+            }
+            .side-bar.collapsed #dashboard-div,
+            .side-bar.collapsed .nav-label,
+            .side-bar.collapsed .quick-add-card h4,
+            .side-bar.collapsed .quick-add-card p,
+            .side-bar.collapsed .quick-add-button .button-label {
+                display: none;
+            }
+            .side-bar.collapsed #dashboard-div {
+                padding: 0;
+                background: transparent;
+                box-shadow: none;
+            }
+            .side-bar.collapsed .quick-add-card {
+                padding: 10px;
+                justify-content: center;
+            }
+            .side-bar.collapsed .quick-add-button {
+                padding: 10px;
+                width: 38px;
+                height: 38px;
+                justify-content: center;
+                border-radius: 50%;
+            }
+            .side-bar.collapsed ul li a {
+                justify-content: center;
+                gap: 0;
+            }
+            .side-bar.collapsed .sidebar-item-icon,
+            .side-bar.collapsed .icon-circle-plus {
+                margin: 0;
+            }
+            .side-bar ul li a:hover {
+                color: #0b5ed7;
+            }
+            .sidebar-item-icon,
+            .icon-circle-plus {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 22px;
+                height: 22px;
+                border: 2px solid #aaa;
+                border-radius: 6px;
+                font-size: 12px;
+                line-height: 1;
+                color: #333;
+                background-color: #fff;
+            }
+            .icon-circle-plus {
+                border-radius: 50%;
+            }
+            .product-icon {
+                border-radius: 4px;
+            }
+            .quick-add-card {
+                margin-top: auto;
+                margin-bottom: 24px;
+                padding: 18px;
+                background: linear-gradient(135deg, #eef6ff, #ffffff);
+                border: 1px solid #d2e3fc;
+                border-radius: 16px;
+                box-shadow: 0 8px 18px rgba(13, 71, 161, 0.08);
+            }
+            .quick-add-card h4 {
+                margin: 0 0 10px 0;
+                font-size: 18px;
+                color: #0b4ec6;
+            }
+            .quick-add-card p {
+                margin: 0 0 16px 0;
+                line-height: 1.4;
+                color: #3d4f6d;
+            }
+            .quick-add-button {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                padding: 10px 18px;
+                background-color: #0b5ed7;
+                color: #fff;
+                text-decoration: none;
+                border-radius: 999px;
+                font-weight: 700;
+                font-size: 16px;
+                box-shadow: 0 8px 16px rgba(11, 94, 215, 0.18);
+            }
+            .quick-add-button:hover {
+                background-color: #084bb5;
+            }
+            .quick-add-icon {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                background-color: rgba(255, 255, 255, 0.2);
+                border: 1px solid rgba(255, 255, 255, 0.45);
+                font-size: 18px;
+                line-height: 1;
+            }
+
+            footer {
+                position: fixed;
+                left: 220px;
+                right: 0;
+                bottom: 0;
+                background-color: white;
+                color: black;
+                padding: 10px 20px;
+                text-align: center;
+                z-index: 10;
+            }
+            footer.sidebar-collapsed {
+                left: 84px;
+            }
+            footer p {
+                margin: 4px 0;
+            }
+            footer a {
+                color:black;
+                text-decoration: none;
+            }
+        </style>
+    </head>
+    <body>
+
+        {% block body %}
+        <header>
+           <button class="sidebar-toggle" type="button" aria-label="Toggle sidebar">☰</button>
+           <h3 style="margin: 0;">Home</h3>
+        </header>
+         
+        <div class="side-bar">
+            <div class="shop-brand">
+                <span class="shop-brand-logo">TS</span>
+                <span class="shop-brand-text">TuckShop</span>
+            </div>
+            <div id="dashboard-div">
+                <p>Dashbord</p>
+            </div>
+
+            <ul>
+                <li><a href="/add-stock"><span class="icon-circle-plus">+</span> <span class="nav-label">Add New Stock</span></a></li>
+                <li><a href="/products"><span class="sidebar-item-icon product-icon">&#9632;</span> <span class="nav-label">Products</span></a></li>
+                <li><a href="/categories"><span class="sidebar-item-icon">📁</span> <span class="nav-label">Categories</span></a></li>
+                <li><a href="/stock-in"><span class="sidebar-item-icon">⬆️</span> <span class="nav-label">Stock In</span></a></li>
+                <li><a href="/stock-out"><span class="sidebar-item-icon">⬇️</span> <span class="nav-label">Stock Out</span></a></li>
+                <li><a href="/sales"><span class="sidebar-item-icon">💰</span> <span class="nav-label">Sales</span></a></li>
+                <li><a href="/reports"><span class="sidebar-item-icon">📊</span> <span class="nav-label">Reports</span></a></li>
+                <li><a href="/suppliers"><span class="sidebar-item-icon">🚚</span> <span class="nav-label">Suppliers</span></a></li>
+                <li><a href="/users"><span class="sidebar-item-icon">👤</span> <span class="nav-label">Users</span></a></li>
+                <li><a href="/settings"><span class="sidebar-item-icon">⚙️</span> <span class="nav-label">Settings</span></a></li>
+            </ul>
+
+          <div class="quick-add-card">
+            <h4>Save Time!</h4>
+            <p>Use quick add to<br>easily add new stock</p>
+            <a href="/" class="quick-add-button"><span class="quick-add-icon">+</span> <span class="button-label">Add here</span></a>
+          </div>
+        </div>
+        {% endblock %}
+        <footer>
+            <p>&copy; 2024 Shop Management System. All rights reserved.</p>
+            <p>Author: Makofane Comfort<br>
+            <a href="mailto:">mankelecomfort01@gmail.com</a></p>
+        </footer>
+
+        <script>
+            const sidebar = document.querySelector('.side-bar');
+            const body = document.body;
+            const footer = document.querySelector('footer');
+            const toggleButton = document.querySelector('.sidebar-toggle');
+
+            if (toggleButton && sidebar) {
+                toggleButton.addEventListener('click', function () {
+                    sidebar.classList.toggle('collapsed');
+                    body.classList.toggle('sidebar-collapsed');
+                    footer.classList.toggle('sidebar-collapsed');
+                });
+            }
+        </script>
+    </body> 
+</html>

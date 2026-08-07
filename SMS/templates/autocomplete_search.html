@@ -1,0 +1,10 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<form action="/search" method="get">
+
+    <input autocomplete="off" autofocus name="q" placeholder="search for a product" type="search">
+    <button type="submit">Search</button>
+</form>
+{% endblock %}

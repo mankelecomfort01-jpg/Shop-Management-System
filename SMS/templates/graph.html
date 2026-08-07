@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+
+<div id="myPlot" style="width:100%;max-width:700px"></div>
+
+<script>
+const xArray = {{ totals | tojson }};
+const yArray = {{ items | tojson }};
+
+const data = [{
+  x:xArray,
+  y:yArray,
+  type:"bar",
+  orientation:"h",
+  marker: {color:"rgba(255,0,0,0.6)"}
+}];
+
+const layout = {title:"Alcohol daily sales"};
+
+Plotly.newPlot("myPlot", data, layout);
+
+
+</script>
+
+<table>
+    <tr>
+        <th>Item</th>
+        <th>Total Sales</th>
+    </tr>
+
+    {% for item in items %}
+    <tr>
+        <td>{{ item }}</td>
+        <td>{{ totals[loop.index0] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

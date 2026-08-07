@@ -1,0 +1,11 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+You have successfully added 
+{% for added_item in added_items %}
+
+{{ added_items[added_item] }}
+
+In the stock database
+{% endblock %}

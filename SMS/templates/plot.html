@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+
+<form action="/plot" method="post">
+    <h3>Select product categories</h3>
+
+    <label>
+        <input type="checkbox" name="category" value="coke">
+        Coke
+    </label><br>
+
+    <label>
+        <input type="checkbox" name="category" value="Hansa">
+        Black Label
+    </label><br>
+
+    <label>
+        <input type="checkbox" name="category" value="castle lite">
+        Castle Lager
+    </label><br>
+
+    <label>
+        <input type="checkbox" name="category" value="castle milk stout">
+        Castle Milk Stout
+    </label><br>
+
+    <label>
+        <input type="checkbox" name="category" value="bread">
+        Castle Lite
+    </label><br>
+
+    <button type="submit">Submit</button>
+</form>
+
+{% endblock %}
