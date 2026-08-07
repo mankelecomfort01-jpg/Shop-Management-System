@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+
+{% block body %}
+ 
+<!--you do not use when we have used java to fetch the data from the database and display it in the search.html page.
+
+<ul>
+
+    {% for product in products %}
+       <li> {{ product.name }} </li>
+    {% endfor %}
+
+<ul>  
+
+-->
+    {% for product in products %}
+       <li> {{ product.name }} </li>
+    {% endfor %}
+
+{% endblock %}

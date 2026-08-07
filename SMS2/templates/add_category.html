@@ -1,0 +1,73 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div id="product-form-wrapper" style="background-color: blueviolet;">
+<h1 style="text-align: center;">Adding New stock to the shop database</h1>
+<form id="product-form" action="/add_category" method="post">
+    <!-- <input autocomplete="off" autofocus type="search" hidden name="category_name" type="Search" > -->
+
+    <!--The value in select tag is assigned to sort_by variable from select tag-->
+    <select name="category_id">
+        <option value="category_id" hidden>Select Category</option>
+        {% for category in categories %}
+            <option value="{{ category['category_id'] }}">{{ category['category_name'] }}</option>
+        {% endfor %}
+    </select>
+
+    <!-- Product form here -->
+    <input autocomplete='on' autofocus name='product_name' placeholder="Enter the product name">
+    <input autocomplete='on' autofocus name='purchase_price' placeholder="Enter the purchase price">
+    <input autocomplete='on' autofocus name='selling_price' placeholder="Enter the selling price">
+    <input autocomplete='on' autofocus name='stock' placeholder="Enter the stock">
+    <input autocomplete='on' autofocus name='unit' placeholder="Enter the unit">
+    <input autocomplete='on' autofocus name ='is_active' placeholder="Enter the active status">
+    <button type='submit'>Add Item</button>
+
+</form>
+
+</div>
+
+<div id="added_items" style="display: none; position: fixed; top: 20px; right: 20px; background-color: #2e8b57; color: white; padding: 12px 18px; border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); z-index: 1000;">
+</div>
+
+<script>
+const form = document.getElementById("product-form");
+const addedItems = document.getElementById("added_items");
+
+form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const submitButton = form.querySelector("button[type='submit']");
+    if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = "Adding...";
+    }
+
+    try {
+        const response = await fetch("/add_category", {
+            method: "POST",
+            body: new FormData(form)
+        });
+
+        const result = await response.json();
+        if (!response.ok) {
+            throw new Error(result.message || "Unable to add item.");
+        }
+
+        addedItems.innerHTML = `<strong>${result.message}</strong>`;
+        addedItems.style.display = "block";
+        form.reset();
+    } catch (error) {
+        addedItems.innerHTML = `<strong>${error.message}</strong>`;
+        addedItems.style.display = "block";
+    } finally {
+        if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.textContent = "Add Item";
+        }
+    }
+});
+</script>
+
+{% endblock %}

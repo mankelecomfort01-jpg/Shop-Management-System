@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<input autocomplete="off" autofocus placeholder="search for a product" type="search">
+
+<ul></ul>
+
+<script>
+
+    let input = document.querySelector("input");
+    input.addEventListener("input", async function() {        
+        let response = await fetch('/search?q=' + input.value);
+        let products = await response.json();
+        let html = "";
+        for (let product of products) {
+            html += '<li>' + product.name + '</li>';
+        }
+        document.querySelector("ul").innerHTML = html;
+    })
+
+</script>
+{% endblock %}

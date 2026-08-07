@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<form action="/add_item" method="post">
+
+    <input autocomplete="off" autofocus name="name" placeholder="Stock Name">
+    <input name="stock" placeholder="Stock">
+    <input name="purchase_price" placeholder="Purchase Price">
+    <input name="selling_price" placeholder="Selling Price">
+    <!-- <select name="select">
+        <option value="name" hidden>Choose Items to add From</option>
+        <option value="stock">Soke Name</option>
+        <option value="stock">Stock</option>
+        <option value="purchase_price">Purchase Price</option>
+        <option value="selling_price">Selling Price</option>
+    </select> -->
+    <button type="submit">ADD</button>
+
+</form>
+
+{% endblock %}

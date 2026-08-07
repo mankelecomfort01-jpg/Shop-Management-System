@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+
+{% block body %}
+you have sucessfully recorded 
+
+
+  <l>
+   <li>Stock Name: {{ to_add_items.name }}</li>
+   <li>Stock Quantity: {{ to_add_items.stock }}</li>
+   <li>Purchase Price: {{ to_add_items.purchase_price }}</li>
+   <li>Selling Price: {{ to_add_items.selling_price }}</li>
+  </l> 
+
+<a background-color="blue" href="/add_more">ADD MORE</a>
+
+{% endblock %}
